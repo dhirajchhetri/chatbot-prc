@@ -1,50 +1,23 @@
-# Updated-Langchain
+# LangChain Ollama Chatbot
 
-A comprehensive LangChain implementation repository showcasing various use cases including chatbots, RAG (Retrieval-Augmented Generation) systems, API servers, and agent implementations using multiple LLM providers.
+A simple and efficient chatbot implementation using LangChain with Ollama's Llama2 model. This chatbot runs entirely locally, providing privacy and offline capabilities.
 
 ## 🌟 Features
 
-- **Multiple LLM Integrations**: OpenAI GPT, Groq (Mixtral & Llama3), Ollama (Llama2), and HuggingFace models
-- **RAG Implementations**: Document-based Q&A systems with PDF processing
-- **Vector Store Support**: FAISS, ChromaDB, and ObjectBox implementations
-- **API Server**: FastAPI with LangServe for serving LLM endpoints
-- **Interactive UIs**: Streamlit-based chatbots and demo applications
-- **Agent Systems**: LangChain agents for complex task execution
-- **Document Processing**: PDF loading and text splitting capabilities`
-- **LangSmith Integration**: Built-in tracing and monitoring support
+- **Local LLM**: Uses Ollama's Llama2 model running on your machine
+- **Interactive UI**: Streamlit-based web interface for easy interaction
+- **LangChain Integration**: Leverages LangChain for prompt management and output parsing
+- **LangSmith Tracing**: Built-in support for monitoring and debugging with LangSmith (optional)
+- **Privacy-First**: All processing happens locally on your machine
 
 ## 📁 Project Structure
 
 ```
 Updated-Langchain/
-├── agents/                    # LangChain agents implementations
-│   └── agents.ipynb
-├── api/                       # FastAPI server with LangServe
-│   ├── app.py                # API server with OpenAI and Ollama endpoints
-│   └── client.py             # Streamlit client for API consumption
-├── chain/                     # LangChain chain implementations
-│   ├── attention.pdf
-│   └── retriever.ipynb       # Document retrieval chains
-├── chatbot/                   # Chatbot implementations
-│   ├── app.py                # OpenAI chatbot with Streamlit
-│   └── localama.py           # Local Llama2 chatbot
-├── groq/                      # Groq API implementations
-│   ├── app.py                # RAG with Groq and web scraping
-│   ├── groq.ipynb
-│   └── llama3.py             # Llama3 with PDF-based RAG
-├── huggingface/               # HuggingFace integrations
-│   ├── huggingface.ipynb
-│   └── us_census/            # Sample PDF documents
-├── objectbox/                 # ObjectBox vector store implementation
-│   ├── app.py                # RAG with ObjectBox and Llama3
-│   └── us_census/            # Sample PDF documents
-├── openai/                    # OpenAI specific implementations
-│   └── GPT4o_Lanchain_RAG.ipynb
-├── rag/                       # RAG implementations and examples
-│   ├── attention.pdf
-│   ├── simplerag.ipynb
-│   └── speech.txt
-├── requirements.txt           # Project dependencies
+├── chatbot/
+│   └── localama.py           # Local Llama2 chatbot with Ollama
+├── requirements.txt          # Project dependencies
+├── LICENSE
 └── README.md
 ```
 
@@ -52,11 +25,13 @@ Updated-Langchain/
 
 ### Prerequisites
 
-- Python 3.8 or higher
-- API Keys for:
-  - OpenAI (optional)
-  - Groq (optional)
-  - LangChain (for LangSmith tracing, optional)
+1. **Python 3.8 or higher**
+2. **Ollama**: Install Ollama from [https://ollama.ai/](https://ollama.ai/)
+3. **Llama2 Model**: After installing Ollama, pull the Llama2 model:
+
+```bash
+ollama pull llama2
+```
 
 ### Installation
 
@@ -66,201 +41,170 @@ git clone https://github.com/yourusername/Updated-Langchain.git
 cd Updated-Langchain
 ```
 
-2. Install dependencies:
+2. Install Python dependencies:
 ```bash
 pip install -r requirements.txt
 ```
 
-3. Create a `.env` file in the root directory with your API keys:
+3. (Optional) Create a `.env` file in the root directory for LangSmith tracing:
 ```env
-OPENAI_API_KEY=your_openai_api_key_here
-GROQ_API_KEY=your_groq_api_key_here
+LANGCHAIN_TRACING_V2=true
 LANGCHAIN_API_KEY=your_langchain_api_key_here
 ```
 
-## 💡 Usage Examples
+## 💡 Usage
 
-### 1. Running the API Server
+### Running the Ollama Chatbot
 
-Start the FastAPI server with LangServe endpoints:
-
-```bash
-cd api
-python app.py
-```
-
-The server will start on `http://localhost:8000` with the following endpoints:
-- `/openai` - Direct OpenAI chat endpoint
-- `/essay` - Essay generation using OpenAI
-- `/poem` - Poem generation using Ollama Llama2
-
-### 2. OpenAI Chatbot
-
-Run the OpenAI-powered chatbot with Streamlit:
-
-```bash
-cd chatbot
-streamlit run app.py
-```
-
-### 3. Local Llama2 Chatbot
-
-Run the local Ollama Llama2 chatbot:
+1. Make sure Ollama is running on your system
+2. Ensure the Llama2 model is downloaded (`ollama pull llama2`)
+3. Start the chatbot:
 
 ```bash
 cd chatbot
 streamlit run localama.py
 ```
 
-**Note**: Requires Ollama to be installed locally with the Llama2 model.
+4. Open your browser to the URL shown (typically `http://localhost:8501`)
+5. Type your questions in the text input and get responses from the local Llama2 model
 
-### 4. Groq RAG with Web Scraping
+### How It Works
 
-RAG implementation using Groq's Mixtral model with web document loading:
-
-```bash
-cd groq
-streamlit run app.py
-```
-
-### 5. Groq RAG with PDF Documents
-
-RAG implementation using Groq's Llama3 with PDF document processing:
-
-```bash
-cd groq
-streamlit run llama3.py
-```
-
-### 6. ObjectBox Vector Store RAG
-
-RAG implementation using ObjectBox as the vector store:
-
-```bash
-cd objectbox
-streamlit run app.py
-```
-
-### 7. API Client
-
-Run the Streamlit client to interact with the API server:
-
-```bash
-cd api
-streamlit run client.py
-```
+The chatbot uses:
+- **LangChain** for orchestrating the conversation flow
+- **Ollama** as the LLM provider (running Llama2 locally)
+- **Streamlit** for the web interface
+- **ChatPromptTemplate** for structured prompts with system and user messages
+- **StrOutputParser** for clean text output
 
 ## 🛠️ Technologies Used
 
-### Core Frameworks
-- **LangChain**: Framework for building LLM applications
-- **LangServe**: For deploying LangChain runnables as REST APIs
-- **FastAPI**: Modern web framework for building APIs
-- **Streamlit**: For building interactive web applications
-
-### LLM Providers
-- **OpenAI**: GPT-3.5-turbo, GPT-4
-- **Groq**: Mixtral-8x7b-32768, Llama3-8b-8192
-- **Ollama**: Llama2 (local)
-- **HuggingFace**: Various models
-
-### Vector Stores
-- **FAISS**: Facebook AI Similarity Search
-- **ChromaDB**: Open-source embedding database
-- **ObjectBox**: High-performance vector database
-
-### Additional Libraries
-- **PyPDF2/pypdf**: PDF processing
-- **BeautifulSoup4**: Web scraping
-- **Sentence Transformers**: Text embeddings
+### Core Components
+- **LangChain Core**: Framework for building LLM applications
+- **LangChain Community**: Community integrations including Ollama
+- **Ollama**: Local LLM runtime (Llama2)
+- **Streamlit**: Interactive web application framework
 - **python-dotenv**: Environment variable management
 
-## 📝 Features by Module
+### Architecture
 
-### API Module
-- FastAPI server with multiple LLM endpoints
-- OpenAI and Ollama integration
-- Custom prompt templates for essays and poems
-- LangServe integration for easy deployment
-
-### Chatbot Module
-- OpenAI GPT-3.5-turbo chatbot
-- Local Llama2 chatbot using Ollama
-- Streamlit UI for easy interaction
-- LangSmith tracing support
-
-### Groq Module
-- Web-based document loading and RAG
-- PDF-based document Q&A
-- FAISS vector store integration
-- Document similarity search
-- Response time tracking
-
-### ObjectBox Module
-- PDF directory loading
-- ObjectBox vector store implementation
-- Document embedding and retrieval
-- Groq Llama3 integration
-
-### RAG Module
-- Simple RAG implementations
-- Document processing examples
-- Multiple document formats support
-
-### Agents Module
-- LangChain agents for complex tasks
-- Tool integration
-- Sequential and parallel execution
+```
+User Input → Streamlit UI → ChatPromptTemplate → Ollama (Llama2) → StrOutputParser → Display Output
+```
 
 ## 🔧 Configuration
 
-### Environment Variables
+### Environment Variables (Optional)
 
-Create a `.env` file with the following variables:
+For LangSmith tracing and monitoring:
 
 ```env
-# OpenAI Configuration
-OPENAI_API_KEY=your_openai_api_key
-
-# Groq Configuration
-GROQ_API_KEY=your_groq_api_key
-
-# LangSmith Configuration (optional, for tracing)
 LANGCHAIN_TRACING_V2=true
 LANGCHAIN_API_KEY=your_langchain_api_key
 ```
 
-### Model Configuration
+### Customizing the Model
 
-You can customize the models used in each implementation:
-
-- **OpenAI**: Modify `model="gpt-3.5-turbo"` to use different GPT models
-- **Groq**: Change `model_name="mixtral-8x7b-32768"` or `model_name="Llama3-8b-8192"`
-- **Ollama**: Update `model="llama2"` to use different local models
-
-### Vector Store Configuration
-
-Adjust chunk sizes and overlap for document processing:
+To use a different Ollama model, modify `localama.py`:
 
 ```python
-RecursiveCharacterTextSplitter(
-    chunk_size=1000,      # Size of each text chunk
-    chunk_overlap=200     # Overlap between chunks
-)
+llm = Ollama(model="llama2")  # Change to "mistral", "codellama", etc.
+```
+
+Available Ollama models:
+- `llama2` - General purpose conversational model
+- `mistral` - Fast and capable model
+- `codellama` - Specialized for code
+- `neural-chat` - Optimized for chat
+- And many more at [Ollama Library](https://ollama.ai/library)
+
+### Customizing the Prompt
+
+Edit the prompt template in `localama.py`:
+
+```python
+prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are a helpful assistant. Please response to the user queries"),
+    ("user", "Question:{question}")
+])
 ```
 
 ## 📊 Use Cases
 
-1. **Document Q&A Systems**: Build intelligent systems that answer questions based on your documents
-2. **API Services**: Deploy LLM capabilities as REST APIs
-3. **Chatbots**: Create conversational AI applications
-4. **Research & Experimentation**: Test different LLM providers and configurations
-5. **RAG Applications**: Implement retrieval-augmented generation for accurate responses
-6. **Agent Systems**: Build autonomous agents for complex workflows
+1. **Private Assistant**: Ask questions without sending data to external APIs
+2. **Offline Chatbot**: Works without internet connection
+3. **Learning Tool**: Experiment with LangChain and local LLMs
+4. **Development**: Test and prototype LLM applications locally
+5. **Research**: Study LLM behavior in a controlled environment
+
+## 🚀 Advanced Usage
+
+### Adding Memory
+
+To add conversation memory, install additional dependencies:
+
+```bash
+pip install langchain
+```
+
+Then modify the code to include conversation history:
+
+```python
+from langchain.memory import ConversationBufferMemory
+from langchain.chains import ConversationChain
+
+memory = ConversationBufferMemory()
+conversation = ConversationChain(llm=llm, memory=memory)
+```
+
+### Different Model Sizes
+
+Ollama supports various model sizes. Larger models provide better responses but require more resources:
+
+- `llama2:7b` - Smallest, fastest (default)
+- `llama2:13b` - Balanced performance
+- `llama2:70b` - Highest quality (requires significant RAM)
+
+## 🔍 Troubleshooting
+
+### Ollama Connection Issues
+
+If you get connection errors:
+1. Verify Ollama is running: `ollama list`
+2. Check if the model is installed: `ollama list`
+3. Try pulling the model again: `ollama pull llama2`
+
+### Slow Responses
+
+- Ensure you have adequate RAM (8GB+ recommended)
+- Try a smaller model variant
+- Close other resource-intensive applications
+
+### Port Already in Use
+
+If Streamlit's default port (8501) is busy:
+```bash
+streamlit run localama.py --server.port 8502
+```
+
+## 📝 Dependencies
+
+The project uses minimal dependencies:
+
+```
+langchain_core       # Core LangChain functionality
+langchain_community  # Ollama integration
+python-dotenv       # Environment variable management
+streamlit           # Web UI framework
+```
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Contributions are welcome! Feel free to:
+- Report bugs
+- Suggest new features
+- Submit pull requests
+- Improve documentation
 
 ## 📄 License
 
@@ -268,15 +212,25 @@ This project is licensed under the terms included in the LICENSE file.
 
 ## 🙏 Acknowledgments
 
-- LangChain team for the amazing framework
-- OpenAI, Groq, and HuggingFace for LLM APIs
-- Streamlit team for the interactive UI framework
-- The open-source community
+- **LangChain Team** for the excellent framework
+- **Ollama Team** for making local LLMs accessible
+- **Meta AI** for the Llama2 model
+- **Streamlit Team** for the intuitive UI framework
 
-## 📧 Contact
+## 📚 Additional Resources
 
-For questions or suggestions, please open an issue in the repository.
+- [LangChain Documentation](https://python.langchain.com/)
+- [Ollama Documentation](https://ollama.ai/)
+- [Streamlit Documentation](https://docs.streamlit.io/)
+- [Llama2 Model Card](https://ai.meta.com/llama/)
+
+## 📧 Support
+
+For questions or issues:
+1. Check the troubleshooting section
+2. Review Ollama's documentation
+3. Open an issue in the repository
 
 ---
 
-**Note**: Make sure to install Ollama separately if you want to use local models. Visit [Ollama's website](https://ollama.ai/) for installation instructions.
+**Note**: This chatbot runs entirely on your local machine. No data is sent to external servers (except for optional LangSmith tracing if enabled).
